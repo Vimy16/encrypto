@@ -27,6 +27,21 @@ The API is designed to support multiple hashing and encryption algorithms. A req
 - ASP.NET Core
 - .NET 11
 - OpenAPI
+- BCrypt.Net-Next
+
+## Bcrypt endpoints
+
+Hash a value:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:5237/api/bcrypt/hash -ContentType "application/json" -Body '{"value":"my-secret"}'
+```
+
+Verify a value against a hash:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:5237/api/bcrypt/verify -ContentType "application/json" -Body '{"value":"my-secret","hash":"$2a$12$..."}'
+```
 
 ## Running the API
 

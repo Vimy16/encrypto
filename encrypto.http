@@ -5,7 +5,19 @@ Accept: application/json
 
 ###
 
-GET {{encrypto_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{encrypto_HostAddress}}/api/bcrypt/hash
+Content-Type: application/json
+
+{
+  "value": "my-secret"
+}
 
 ###
+
+POST {{encrypto_HostAddress}}/api/bcrypt/verify
+Content-Type: application/json
+
+{
+  "value": "my-secret",
+  "hash": "$2a$12$replace-with-a-generated-bcrypt-hash"
+}
